@@ -4,19 +4,22 @@ import '../../core/constants/fam_rise_color_palette.dart';
 class BaseLayout extends StatefulWidget {
   final Widget body;
 
-  BaseLayout({required this.body});
+  const BaseLayout({super.key, required this.body});
 
   @override
   _BaseLayoutState createState() => _BaseLayoutState();
 }
 
 class _BaseLayoutState extends State<BaseLayout> {
-  int _selectedIndex = 0;
+  int _selectedNavBarIndex = 0;
+  int _selectedAppBarIndex = 0;
   OverlayEntry? _overlayEntry;
+
+  var menuItemList = [];
 
   void _onItemTapped(int index) {
     setState(() {
-      _selectedIndex = index;
+      _selectedNavBarIndex = index;
     });
     // Handle navigation to different pages here
   }
@@ -26,11 +29,23 @@ class _BaseLayoutState extends State<BaseLayout> {
     Overlay.of(context)?.insert(_overlayEntry!);
   }
 
+  void _closeOverlayWithDelay() {
+    Future.delayed(Duration(milliseconds: 300), () {
+      _overlayEntry?.remove();
+      _overlayEntry = null;
+      setState(() {
+        _selectedAppBarIndex = 0;
+      });
+    });
+  }
+
   OverlayEntry _createOverlayEntry() {
     return OverlayEntry(
       builder: (context) => Stack(
         children: [
           GestureDetector(
+            behavior:
+                HitTestBehavior.translucent, // Allows taps to pass through
             onTap: () {
               _overlayEntry?.remove();
               _overlayEntry = null;
@@ -44,6 +59,7 @@ class _BaseLayoutState extends State<BaseLayout> {
             right: 0,
             width: MediaQuery.of(context).size.width * 0.5,
             child: Material(
+              color: Colors.transparent, // Ensure transparency
               shadowColor: FamRiseColorPalette.tealSwatch[100],
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(16),
@@ -52,32 +68,83 @@ class _BaseLayoutState extends State<BaseLayout> {
               elevation: 4.0,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                    color: FamRiseColorPalette.orangeSwatch[100],
-                    border: Border.all(
-                      color: FamRiseColorPalette.orangeSwatch[400]!,
-                      width: 2.0,
-                    ),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(16),
-                      bottomLeft: Radius.circular(16),
-                    )),
+                  color: FamRiseColorPalette.orangeSwatch[100],
+                  border: Border.all(
+                    color: FamRiseColorPalette.orangeSwatch[400]!,
+                    width: 2.0,
+                  ),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(16),
+                    bottomLeft: Radius.circular(16),
+                  ),
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ListTile(
-                      title: Text('Option 1'),
+                      leading: Icon(
+                        Icons.settings,
+                        color: _selectedAppBarIndex == 1
+                            ? FamRiseColorPalette.tealSwatch[100]
+                            : FamRiseColorPalette.tealSwatch[500],
+                      ),
+                      title: Text(
+                        'Settings',
+                        style: TextStyle(
+                          color: _selectedAppBarIndex == 1
+                              ? FamRiseColorPalette.tealSwatch[100]
+                              : FamRiseColorPalette.tealSwatch[500],
+                        ),
+                      ),
                       onTap: () {
-                        // Handle option 1 tap
-                        _overlayEntry?.remove();
-                        _overlayEntry = null;
+                        setState(() {
+                          _selectedAppBarIndex = 1;
+                        });
+                        _closeOverlayWithDelay();
                       },
                     ),
                     ListTile(
-                      title: Text('Option 2'),
+                      leading: Icon(
+                        Icons.info,
+                        color: _selectedAppBarIndex == 2
+                            ? FamRiseColorPalette.tealSwatch[100]
+                            : FamRiseColorPalette.tealSwatch[500],
+                      ),
+                      title: Text(
+                        'About',
+                        style: TextStyle(
+                          color: _selectedAppBarIndex == 2
+                              ? FamRiseColorPalette.tealSwatch[100]
+                              : FamRiseColorPalette.tealSwatch[500],
+                        ),
+                      ),
                       onTap: () {
-                        // Handle option 2 tap
-                        _overlayEntry?.remove();
-                        _overlayEntry = null;
+                        setState(() {
+                          _selectedAppBarIndex = 2;
+                        });
+                        _closeOverlayWithDelay();
+                      },
+                    ),
+                    ListTile(
+                      leading: Icon(
+                        Icons.admin_panel_settings,
+                        color: _selectedAppBarIndex == 3
+                            ? FamRiseColorPalette.tealSwatch[100]
+                            : FamRiseColorPalette.tealSwatch[500],
+                      ),
+                      title: Text(
+                        'Admin Panel',
+                        style: TextStyle(
+                          color: _selectedAppBarIndex == 3
+                              ? FamRiseColorPalette.tealSwatch[100]
+                              : FamRiseColorPalette.tealSwatch[500],
+                        ),
+                      ),
+                      onTap: () {
+                        setState(() {
+                          _selectedAppBarIndex = 3;
+                        });
+                        _closeOverlayWithDelay();
                       },
                     ),
                   ],
@@ -109,7 +176,7 @@ class _BaseLayoutState extends State<BaseLayout> {
         backgroundColor: FamRiseColorPalette.tealSwatch[500],
         selectedItemColor: FamRiseColorPalette.orangeSwatch[400],
         unselectedItemColor: FamRiseColorPalette.orangeSwatch[200],
-        currentIndex: _selectedIndex,
+        currentIndex: _selectedNavBarIndex,
         onTap: _onItemTapped,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
