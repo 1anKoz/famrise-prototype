@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/fam_rise_color_palette.dart';
+import '../objects/menu-item.dart';
 
 class BaseLayout extends StatefulWidget {
   final Widget body;
@@ -12,10 +13,13 @@ class BaseLayout extends StatefulWidget {
 
 class _BaseLayoutState extends State<BaseLayout> {
   int _selectedNavBarIndex = 0;
-  int _selectedAppBarIndex = 0;
   OverlayEntry? _overlayEntry;
 
-  var menuItemList = [];
+  var menuItems = [
+    MenuItem(title: 'Settings', icon: Icons.settings),
+    MenuItem(title: 'About', icon: Icons.info),
+    MenuItem(title: 'Admin Panel', icon: Icons.admin_panel_settings),
+  ];
 
   void _onItemTapped(int index) {
     setState(() {
@@ -26,16 +30,13 @@ class _BaseLayoutState extends State<BaseLayout> {
 
   void _showRightPanel(BuildContext context) {
     _overlayEntry = _createOverlayEntry();
-    Overlay.of(context)?.insert(_overlayEntry!);
+    Overlay.of(context).insert(_overlayEntry!);
   }
 
   void _closeOverlayWithDelay() {
     Future.delayed(Duration(milliseconds: 300), () {
       _overlayEntry?.remove();
       _overlayEntry = null;
-      setState(() {
-        _selectedAppBarIndex = 0;
-      });
     });
   }
 
@@ -44,8 +45,7 @@ class _BaseLayoutState extends State<BaseLayout> {
       builder: (context) => Stack(
         children: [
           GestureDetector(
-            behavior:
-                HitTestBehavior.translucent, // Allows taps to pass through
+            behavior: HitTestBehavior.translucent,
             onTap: () {
               _overlayEntry?.remove();
               _overlayEntry = null;
@@ -59,102 +59,56 @@ class _BaseLayoutState extends State<BaseLayout> {
             right: 0,
             width: MediaQuery.of(context).size.width * 0.5,
             child: Material(
-              color: Colors.transparent, // Ensure transparency
-              shadowColor: FamRiseColorPalette.tealSwatch[100],
+              shadowColor: Colors.transparent,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(16),
                 bottomLeft: Radius.circular(16),
               ),
               elevation: 4.0,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: FamRiseColorPalette.orangeSwatch[100],
-                  border: Border.all(
-                    color: FamRiseColorPalette.orangeSwatch[400]!,
-                    width: 2.0,
-                  ),
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(16),
-                    bottomLeft: Radius.circular(16),
-                  ),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ListTile(
-                      leading: Icon(
-                        Icons.settings,
-                        color: _selectedAppBarIndex == 1
-                            ? FamRiseColorPalette.tealSwatch[100]
-                            : FamRiseColorPalette.tealSwatch[500],
-                      ),
-                      title: Text(
-                        'Settings',
-                        style: TextStyle(
-                          color: _selectedAppBarIndex == 1
-                              ? FamRiseColorPalette.tealSwatch[100]
-                              : FamRiseColorPalette.tealSwatch[500],
-                        ),
-                      ),
-                      onTap: () {
-                        setState(() {
-                          _selectedAppBarIndex = 1;
-                        });
-                        _closeOverlayWithDelay();
-                      },
-                    ),
-                    ListTile(
-                      leading: Icon(
-                        Icons.info,
-                        color: _selectedAppBarIndex == 2
-                            ? FamRiseColorPalette.tealSwatch[100]
-                            : FamRiseColorPalette.tealSwatch[500],
-                      ),
-                      title: Text(
-                        'About',
-                        style: TextStyle(
-                          color: _selectedAppBarIndex == 2
-                              ? FamRiseColorPalette.tealSwatch[100]
-                              : FamRiseColorPalette.tealSwatch[500],
-                        ),
-                      ),
-                      onTap: () {
-                        setState(() {
-                          _selectedAppBarIndex = 2;
-                        });
-                        _closeOverlayWithDelay();
-                      },
-                    ),
-                    ListTile(
-                      leading: Icon(
-                        Icons.admin_panel_settings,
-                        color: _selectedAppBarIndex == 3
-                            ? FamRiseColorPalette.tealSwatch[100]
-                            : FamRiseColorPalette.tealSwatch[500],
-                      ),
-                      title: Text(
-                        'Admin Panel',
-                        style: TextStyle(
-                          color: _selectedAppBarIndex == 3
-                              ? FamRiseColorPalette.tealSwatch[100]
-                              : FamRiseColorPalette.tealSwatch[500],
-                        ),
-                      ),
-                      onTap: () {
-                        setState(() {
-                          _selectedAppBarIndex = 3;
-                        });
-                        _closeOverlayWithDelay();
-                      },
-                    ),
-                  ],
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: _buildMenuItems(menuItems),
               ),
             ),
           ),
         ],
       ),
     );
+  }
+
+//TODO: Try to fix unconsistent border widths in the menu list
+  List<Widget> _buildMenuItems(List<MenuItem> items) {
+    return List.generate(items.length, (index) {
+      final item = items[index];
+      return ListTile(
+        splashColor: FamRiseColorPalette.orangeSwatch[200],
+        tileColor: FamRiseColorPalette.orangeSwatch[100],
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: index == 0 ? Radius.circular(16) : Radius.zero,
+            bottomLeft:
+                index == items.length - 1 ? Radius.circular(16) : Radius.zero,
+          ),
+          side: BorderSide(
+            color: FamRiseColorPalette.orangeSwatch[500]!,
+            width: 2.0,
+          ),
+        ),
+        leading: Icon(
+          item.icon,
+          color: FamRiseColorPalette.tealSwatch[500],
+        ),
+        title: Text(
+          item.title!,
+          style: TextStyle(
+            color: FamRiseColorPalette.tealSwatch[500],
+          ),
+        ),
+        onTap: () {
+          _closeOverlayWithDelay();
+        },
+      );
+    });
   }
 
   @override
@@ -175,7 +129,7 @@ class _BaseLayoutState extends State<BaseLayout> {
         type: BottomNavigationBarType.fixed,
         backgroundColor: FamRiseColorPalette.tealSwatch[500],
         selectedItemColor: FamRiseColorPalette.orangeSwatch[400],
-        unselectedItemColor: FamRiseColorPalette.orangeSwatch[200],
+        unselectedItemColor: FamRiseColorPalette.tealSwatch[200],
         currentIndex: _selectedNavBarIndex,
         onTap: _onItemTapped,
         items: const <BottomNavigationBarItem>[
