@@ -11,37 +11,20 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Color(0XFFfff5e8)),
-        useMaterial3: true,
-      ),
-      home: const MyHomePage(),
-    );
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData.from(
+            colorScheme: ColorScheme.fromSeed(seedColor: Color(0xffffd495))),
+        home: BaseLayout(body: HomePage()));
   }
 }
 
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key});
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Layout(body: Container());
+    return Center(
+      child: Text("Home Page"),
+    );
   }
-
-  // @override
-  // State<MyHomePage> createState() => _MyHomePageState();
 }
-
-// class _MyHomePageState extends State<MyHomePage> {
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-//         title: Text(widget.title),
-//       ),
-//       body: Center(),
-//     );
-//   }
-// }
