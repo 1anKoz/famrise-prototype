@@ -1,3 +1,4 @@
+import 'package:famrise_mobile_app/core/constants/fam_rise_color_palette.dart';
 import 'package:flutter/material.dart';
 
 class BaseLayout extends StatefulWidget {
@@ -22,15 +23,15 @@ class _BaseLayoutState extends State<BaseLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        backgroundColor: FamRiseColorPalette.orangeSwatch[400],
         title: Text("famrise"),
       ),
       body: widget.body,
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        backgroundColor: Color(0XFF007974),
-        selectedItemColor: Theme.of(context).colorScheme.inversePrimary,
-        unselectedItemColor: Theme.of(context).colorScheme.onPrimary,
+        backgroundColor: FamRiseColorPalette.tealSwatch[500],
+        selectedItemColor: FamRiseColorPalette.orangeSwatch[400],
+        unselectedItemColor: FamRiseColorPalette.orangeSwatch[200],
         currentIndex: _selectedIndex,
         onTap: onItemTapped,
         items: const <BottomNavigationBarItem>[
@@ -39,16 +40,16 @@ class _BaseLayoutState extends State<BaseLayout> {
             label: 'Conversations',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.sticky_note_2_outlined),
-            label: 'Notes',
-          ),
-          BottomNavigationBarItem(
             icon: Icon(Icons.quiz),
             label: 'Quizes',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.newspaper),
             label: 'Articles',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.more_horiz),
+            label: 'More',
           ),
         ],
       ),

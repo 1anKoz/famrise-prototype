@@ -1,3 +1,4 @@
+import 'package:famrise_mobile_app/core/constants/fam_rise_color_palette.dart';
 import 'package:famrise_mobile_app/shared/layout/layout.dart';
 import 'package:flutter/material.dart';
 
@@ -11,10 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData.from(
-            colorScheme: ColorScheme.fromSeed(seedColor: Color(0xffffd495))),
-        home: BaseLayout(body: HomePage()));
+        debugShowCheckedModeBanner: false, home: BaseLayout(body: HomePage()));
   }
 }
 
@@ -23,8 +21,11 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text("Home Page"),
+    return Container(
+      color: FamRiseColorPalette.orangeSwatch[100],
+      child: Center(
+        child: Text("Home Page"),
+      ),
     );
   }
 }
