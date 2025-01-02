@@ -44,6 +44,11 @@ class _BaseLayoutState extends State<BaseLayout> {
             right: 0,
             width: MediaQuery.of(context).size.width * 0.5,
             child: Material(
+              shadowColor: FamRiseColorPalette.tealSwatch[100],
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(16),
+                bottomLeft: Radius.circular(16),
+              ),
               elevation: 4.0,
               child: DecoratedBox(
                 decoration: BoxDecoration(
