@@ -163,31 +163,37 @@ class _BaseLayoutState extends State<BaseLayout> {
         ],
       ),
       body: widget.body,
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: FamRiseColorPalette.tealSwatch[500],
-        selectedItemColor: FamRiseColorPalette.orangeSwatch[400],
-        unselectedItemColor: FamRiseColorPalette.tealSwatch[200],
-        currentIndex: _selectedNavBarIndex,
-        onTap: _onItemTapped,
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.family_restroom),
-            label: 'Conversations',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.quiz),
-            label: 'Quizes',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.newspaper),
-            label: 'Articles',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.more_horiz),
-            label: 'More',
-          ),
-        ],
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          highlightColor: FamRiseColorPalette.tealSwatch[400],
+          splashColor: FamRiseColorPalette.tealSwatch[400],
+        ),
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: FamRiseColorPalette.tealSwatch[500],
+          selectedItemColor: FamRiseColorPalette.orangeSwatch[400],
+          unselectedItemColor: FamRiseColorPalette.tealSwatch[200],
+          currentIndex: _selectedNavBarIndex,
+          onTap: _onItemTapped,
+          items: const <BottomNavigationBarItem>[
+            BottomNavigationBarItem(
+              icon: Icon(Icons.family_restroom),
+              label: 'Conversations',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.quiz),
+              label: 'Quizes',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.newspaper),
+              label: 'Articles',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.more_horiz),
+              label: 'More',
+            ),
+          ],
+        ),
       ),
     );
   }
