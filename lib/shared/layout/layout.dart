@@ -76,7 +76,6 @@ class _BaseLayoutState extends State<BaseLayout> {
     );
   }
 
-//TODO: Try to fix unconsistent border widths in the menu list
   List<Widget> _buildMenuItems(List<MenuItem> items) {
     return List.generate(items.length, (index) {
       final item = items[index];
@@ -85,21 +84,22 @@ class _BaseLayoutState extends State<BaseLayout> {
           color: FamRiseColorPalette.orangeSwatch[100],
           border: Border(
             left: BorderSide(
-              color: FamRiseColorPalette.orangeSwatch[500]!,
+              color: FamRiseColorPalette.orangeSwatch[400]!,
               width: 2.0,
             ),
             top: index == 0
                 ? BorderSide(
-                    color: FamRiseColorPalette.orangeSwatch[500]!,
+                    color: FamRiseColorPalette.orangeSwatch[400]!,
                     width: 2.0,
                   )
                 : BorderSide.none,
             bottom: index == items.length - 1
                 ? BorderSide(
-                    color: FamRiseColorPalette.orangeSwatch[500]!,
-                    width: 2.0,
+                    color: FamRiseColorPalette.orangeSwatch[400]!,
+                    width: 3.0,
                   )
-                : BorderSide.none,
+                : BorderSide(
+                    color: FamRiseColorPalette.orangeSwatch[400]!, width: 1.0),
           ),
           borderRadius: BorderRadius.only(
             topLeft: index == 0 ? Radius.circular(16) : Radius.zero,
@@ -109,11 +109,22 @@ class _BaseLayoutState extends State<BaseLayout> {
         ),
         child: Material(
           color: Colors.transparent,
+          borderRadius: BorderRadius.only(
+            topLeft: index == 0 ? Radius.circular(16) : Radius.zero,
+            bottomLeft:
+                index == items.length - 1 ? Radius.circular(16) : Radius.zero,
+          ),
           child: InkWell(
             onTap: () {
               _closeOverlayWithDelay();
             },
-            splashColor: FamRiseColorPalette.tealSwatch[200],
+            highlightColor: FamRiseColorPalette.orangeSwatch[300],
+            splashColor: FamRiseColorPalette.orangeSwatch[200],
+            borderRadius: BorderRadius.only(
+              topLeft: index == 0 ? Radius.circular(16) : Radius.zero,
+              bottomLeft:
+                  index == items.length - 1 ? Radius.circular(16) : Radius.zero,
+            ),
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
               child: Row(
