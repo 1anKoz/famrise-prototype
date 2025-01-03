@@ -80,33 +80,60 @@ class _BaseLayoutState extends State<BaseLayout> {
   List<Widget> _buildMenuItems(List<MenuItem> items) {
     return List.generate(items.length, (index) {
       final item = items[index];
-      return ListTile(
-        splashColor: FamRiseColorPalette.orangeSwatch[200],
-        tileColor: FamRiseColorPalette.orangeSwatch[100],
-        shape: RoundedRectangleBorder(
+      return Container(
+        decoration: BoxDecoration(
+          color: FamRiseColorPalette.orangeSwatch[100],
+          border: Border(
+            left: BorderSide(
+              color: FamRiseColorPalette.orangeSwatch[500]!,
+              width: 2.0,
+            ),
+            top: index == 0
+                ? BorderSide(
+                    color: FamRiseColorPalette.orangeSwatch[500]!,
+                    width: 2.0,
+                  )
+                : BorderSide.none,
+            bottom: index == items.length - 1
+                ? BorderSide(
+                    color: FamRiseColorPalette.orangeSwatch[500]!,
+                    width: 2.0,
+                  )
+                : BorderSide.none,
+          ),
           borderRadius: BorderRadius.only(
             topLeft: index == 0 ? Radius.circular(16) : Radius.zero,
             bottomLeft:
                 index == items.length - 1 ? Radius.circular(16) : Radius.zero,
           ),
-          side: BorderSide(
-            color: FamRiseColorPalette.orangeSwatch[500]!,
-            width: 2.0,
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: () {
+              _closeOverlayWithDelay();
+            },
+            splashColor: FamRiseColorPalette.tealSwatch[200],
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+              child: Row(
+                children: [
+                  Icon(
+                    item.icon,
+                    color: FamRiseColorPalette.tealSwatch[500],
+                  ),
+                  SizedBox(width: 16.0),
+                  Text(
+                    item.title!,
+                    style: TextStyle(
+                      color: FamRiseColorPalette.tealSwatch[500],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
-        leading: Icon(
-          item.icon,
-          color: FamRiseColorPalette.tealSwatch[500],
-        ),
-        title: Text(
-          item.title!,
-          style: TextStyle(
-            color: FamRiseColorPalette.tealSwatch[500],
-          ),
-        ),
-        onTap: () {
-          _closeOverlayWithDelay();
-        },
       );
     });
   }
