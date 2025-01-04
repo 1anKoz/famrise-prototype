@@ -17,8 +17,35 @@ class ConversationsPage extends StatelessWidget {
         body: Column(
           children: [
             Container(
-              color: FamRiseColorPalette.tealSwatch[400],
+              decoration: BoxDecoration(
+                color: FamRiseColorPalette.orangeSwatch[100],
+                border: Border(
+                  bottom: BorderSide(
+                    color: FamRiseColorPalette.orangeSwatch[400]!,
+                    width: 2.0,
+                  ),
+                  left: BorderSide(
+                    color: FamRiseColorPalette.orangeSwatch[400]!,
+                    width: 2.0,
+                  ),
+                  right: BorderSide(
+                    color: FamRiseColorPalette.orangeSwatch[400]!,
+                    width: 2.0,
+                  ),
+                  top: BorderSide(
+                    color: FamRiseColorPalette.orangeSwatch[400]!,
+                    width: 2.0,
+                  ),
+                ),
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(24),
+                  bottomRight: Radius.circular(24),
+                  topLeft: Radius.circular(24),
+                  topRight: Radius.circular(24),
+                ),
+              ),
               child: TabBar(
+                dividerColor: Colors.transparent,
                 tabs: [
                   Tab(
                     text: "Casual Talks",
@@ -33,8 +60,8 @@ class ConversationsPage extends StatelessWidget {
                     // icon: Icon(Icons.warning),
                   ),
                 ],
-                indicatorColor: FamRiseColorPalette.orangeSwatch[400],
-                labelColor: FamRiseColorPalette.orangeSwatch[400],
+                indicatorColor: FamRiseColorPalette.tealSwatch[400],
+                labelColor: FamRiseColorPalette.tealSwatch[400],
                 unselectedLabelColor: FamRiseColorPalette.tealSwatch[200],
               ),
             ),
@@ -42,7 +69,9 @@ class ConversationsPage extends StatelessWidget {
               child: TabBarView(
                 physics: NeverScrollableScrollPhysics(),
                 children: [
-                  Center(child: Text("Content for Tab 1")),
+                  Container(
+                      color: FamRiseColorPalette.orangeSwatch[100],
+                      child: Text("Content for Tab 1")),
                   Center(child: Text("Content for Tab 2")),
                   Center(child: Text("Content for Tab 3")),
                 ],

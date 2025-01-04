@@ -1,6 +1,6 @@
 import 'package:famrise_mobile_app/core/constants/fam_rise_color_palette.dart';
 import 'package:famrise_mobile_app/pages/_features/conversations/conversations_page.dart';
-import 'package:famrise_mobile_app/shared/layout/layout.dart';
+import 'package:famrise_mobile_app/shared/layout/base_layout.dart';
 import 'package:flutter/material.dart';
 
 void main() {

@@ -162,7 +162,18 @@ class _BaseLayoutState extends State<BaseLayout> {
           ),
         ],
       ),
-      body: widget.body,
+      body: Container(
+        color: FamRiseColorPalette.orangeSwatch[100],
+        child: Padding(
+          padding: const EdgeInsets.only(
+            top: 4.0,
+            left: 8.0,
+            right: 8.0,
+            bottom: 4.0,
+          ),
+          child: widget.body,
+        ),
+      ),
       bottomNavigationBar: Theme(
         data: Theme.of(context).copyWith(
           highlightColor: FamRiseColorPalette.tealSwatch[400],
