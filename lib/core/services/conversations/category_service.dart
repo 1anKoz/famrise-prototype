@@ -13,28 +13,27 @@ class CategoryService {
     Category(
       id: '1',
       name: 'General',
-      coverUrl:
-          'C:/Users/Dzbanki/Desktop/programowanie/_projekty/_mobile/Famrise/famrise_mobile_app/assets/images/category_covers/2255408.jpg',
+      coverUrl: 'assets/images/category_covers/2255408.jpg',
     ),
     Category(
       id: '2',
       name: 'Family',
-      coverUrl: '',
+      coverUrl: 'assets/images/category_covers/3835140.jpg',
     ),
     Category(
       id: '3',
       name: 'Friends',
-      coverUrl: '',
+      coverUrl: 'assets/images/category_covers/7171357.jpg',
     ),
     Category(
       id: '4',
       name: 'Work',
-      coverUrl: '',
+      coverUrl: 'assets/images/category_covers/7204482.jpg',
     ),
     Category(
       id: '5',
       name: 'School',
-      coverUrl: '',
+      coverUrl: 'assets/images/category_covers/7291763.jpg',
     ),
   ];
 }
