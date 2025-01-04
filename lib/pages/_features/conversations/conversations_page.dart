@@ -11,16 +11,43 @@ class ConversationsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: FamRiseColorPalette.orangeSwatch[100],
-      child: Center(
-        child: Column(
+    return DefaultTabController(
+      length: 3, // Number of tabs
+      child: Scaffold(
+        body: Column(
           children: [
-            SizedBox(
-              height: 10,
+            Container(
+              color: FamRiseColorPalette.tealSwatch[400],
+              child: TabBar(
+                tabs: [
+                  Tab(
+                    text: "Casual Talks",
+                    // icon: Icon(Icons.table_bar),
+                  ),
+                  Tab(
+                    text: "Weekly Talks",
+                    // icon: Icon(Icons.calendar_month),
+                  ),
+                  Tab(
+                    text: "Hard Talks",
+                    // icon: Icon(Icons.warning),
+                  ),
+                ],
+                indicatorColor: FamRiseColorPalette.orangeSwatch[400],
+                labelColor: FamRiseColorPalette.orangeSwatch[400],
+                unselectedLabelColor: FamRiseColorPalette.tealSwatch[200],
+              ),
             ),
-
-            // _actionsWidget(),
+            Expanded(
+              child: TabBarView(
+                physics: NeverScrollableScrollPhysics(),
+                children: [
+                  Center(child: Text("Content for Tab 1")),
+                  Center(child: Text("Content for Tab 2")),
+                  Center(child: Text("Content for Tab 3")),
+                ],
+              ),
+            ),
           ],
         ),
       ),
