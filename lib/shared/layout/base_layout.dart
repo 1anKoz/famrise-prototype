@@ -153,6 +153,12 @@ class _BaseLayoutState extends State<BaseLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(24.0),
+            bottomRight: Radius.circular(24.0),
+          ),
+        ),
         backgroundColor: FamRiseColorPalette.orangeSwatch[400],
         title: Text("famrise"),
         actions: [
@@ -166,10 +172,8 @@ class _BaseLayoutState extends State<BaseLayout> {
         color: FamRiseColorPalette.orangeSwatch[100],
         child: Padding(
           padding: const EdgeInsets.only(
-            top: 4.0,
             left: 8.0,
             right: 8.0,
-            bottom: 4.0,
           ),
           child: widget.body,
         ),
