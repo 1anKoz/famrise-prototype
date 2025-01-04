@@ -14,10 +14,12 @@ class ConversationsPage extends StatelessWidget {
       child: Center(
         child: Column(
           children: [
-            Text("Conversations Page"),
             SizedBox(
-                height: 200,
-                width: 200,
+              height: 10,
+            ),
+            SizedBox(
+                height: 130,
+                width: double.infinity,
                 child: ListView.separated(
                   itemCount: _categoryService.getCategories().length,
                   scrollDirection: Axis.horizontal,
@@ -25,32 +27,22 @@ class ConversationsPage extends StatelessWidget {
                     left: 20,
                     right: 20,
                   ),
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(width: 20),
-                  itemBuilder: (context, index) => Container(
-                    width: 200,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Colors.white,
-                      image: DecorationImage(
-                        image: AssetImage(
-                          _categoryService.getCategories()[index].coverUrl,
+                  separatorBuilder: (context, index) {
+                    return const SizedBox(width: 20);
+                  },
+                  itemBuilder: (context, index) {
+                    return Container(
+                      width: 150,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: FamRiseColorPalette.tealSwatch[400]!,
+                          width: 2.0,
                         ),
-                        fit: BoxFit.cover,
+                        borderRadius: BorderRadius.circular(16),
                       ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        _categoryService.getCategories()[index].name,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ))
+                    );
+                  },
+                )),
           ],
         ),
       ),
