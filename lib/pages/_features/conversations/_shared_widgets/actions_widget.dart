@@ -10,11 +10,17 @@ class ActionsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 110,
+      height: 120,
       width: double.infinity,
+      //TODO: After screen rotation the actions aren't centered
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
+        padding: const EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: 10,
+          bottom: 10,
+        ),
         separatorBuilder: (context, index) {
           return const SizedBox(width: 20);
         },
@@ -24,7 +30,7 @@ class ActionsWidget extends StatelessWidget {
             width: 150,
             decoration: BoxDecoration(
               border: Border.all(
-                color: FamRiseColorPalette.tealSwatch[400]!,
+                color: FamRiseColorPalette.orangeSwatch[400]!,
                 width: 2.0,
               ),
               borderRadius: BorderRadius.circular(16),

@@ -1,5 +1,5 @@
 import 'package:famrise_mobile_app/core/constants/fam_rise_color_palette.dart';
-import 'package:famrise_mobile_app/pages/_features/conversations/general/general_tab.dart';
+import 'package:famrise_mobile_app/pages/_features/conversations/casual/casual_tab.dart';
 import 'package:flutter/material.dart';
 
 class ConversationsPage extends StatefulWidget {
@@ -135,7 +135,7 @@ class _ConversationsPageState extends State<ConversationsPage>
               controller: _tabController,
               physics: NeverScrollableScrollPhysics(),
               children: [
-                GeneralTab(),
+                SingleChildScrollView(child: CasualTab()),
                 Center(child: Text("Content for Tab 2")),
                 Center(child: Text("Content for Tab 3")),
               ],
