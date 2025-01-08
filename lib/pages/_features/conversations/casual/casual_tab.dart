@@ -1,6 +1,6 @@
 import 'package:famrise_mobile_app/core/models/conversations/category.dart';
 import 'package:famrise_mobile_app/core/services/conversations/category_service.dart';
-import 'package:famrise_mobile_app/pages/_features/conversations/_objects/action_obj.dart';
+import 'package:famrise_mobile_app/core/objects/action_obj.dart';
 import 'package:famrise_mobile_app/pages/_features/conversations/_shared_widgets/actions_widget.dart';
 import 'package:famrise_mobile_app/pages/_features/conversations/casual/widgets/category_list.dart';
 import 'package:flutter/material.dart';

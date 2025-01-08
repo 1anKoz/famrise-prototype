@@ -1,4 +1,4 @@
-import 'package:famrise_mobile_app/pages/_features/conversations/_objects/action_obj.dart';
+import 'package:famrise_mobile_app/core/objects/action_obj.dart';
 import 'package:flutter/material.dart';
 import 'package:famrise_mobile_app/core/constants/fam_rise_color_palette.dart';
 
