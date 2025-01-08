@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/fam_rise_color_palette.dart';
-import '../objects/menu-item.dart';
+import '../../core/objects/menu-item.dart';
 
 class BaseLayout extends StatefulWidget {
   final Widget body;
@@ -153,6 +153,12 @@ class _BaseLayoutState extends State<BaseLayout> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(24.0),
+            bottomRight: Radius.circular(24.0),
+          ),
+        ),
         backgroundColor: FamRiseColorPalette.orangeSwatch[400],
         title: Text("famrise"),
         actions: [
@@ -162,7 +168,16 @@ class _BaseLayoutState extends State<BaseLayout> {
           ),
         ],
       ),
-      body: widget.body,
+      body: Container(
+        color: FamRiseColorPalette.orangeSwatch[100],
+        child: Padding(
+          padding: const EdgeInsets.only(
+            left: 8.0,
+            right: 8.0,
+          ),
+          child: widget.body,
+        ),
+      ),
       bottomNavigationBar: Theme(
         data: Theme.of(context).copyWith(
           highlightColor: FamRiseColorPalette.tealSwatch[400],
