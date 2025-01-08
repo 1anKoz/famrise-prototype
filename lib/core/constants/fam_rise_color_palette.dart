@@ -6,7 +6,6 @@ class FamRiseColorPalette {
   static const Color coral = Color(0xFFF87273);
   static const Color white = Color(0xFFFFFFFF);
   static const Color brown = Color(0xFF7D4F51);
-  static const Color darkBrown = Color(0xFF222036);
 
   static const MaterialColor orangeSwatch = MaterialColor(
     0xFFFFD495,

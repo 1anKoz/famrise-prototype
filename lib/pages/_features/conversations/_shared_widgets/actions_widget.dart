@@ -34,12 +34,45 @@ class ActionsWidget extends StatelessWidget {
                 width: 2.0,
               ),
               borderRadius: BorderRadius.circular(16),
-              image: DecorationImage(
-                image: AssetImage(
-                  actions[index].coverUrl,
+            ),
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.asset(
+                    actions[index].coverUrl,
+                    width: 150,
+                    height: 120,
+                    fit: BoxFit.cover,
+                  ),
                 ),
-                fit: BoxFit.cover,
-              ),
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 4.0, horizontal: 8.0),
+                    decoration: BoxDecoration(
+                      color: FamRiseColorPalette.orangeSwatch[500]!
+                          .withOpacity(0.8),
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(14),
+                        bottomRight: Radius.circular(14),
+                      ),
+                    ),
+                    child: Text(
+                      actions[index].name,
+                      style: TextStyle(
+                        color: FamRiseColorPalette.tealSwatch[500],
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ],
             ),
           );
         },
