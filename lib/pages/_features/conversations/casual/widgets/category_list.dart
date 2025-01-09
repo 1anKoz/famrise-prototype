@@ -16,7 +16,7 @@ class CategoryList extends StatelessWidget {
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 200, // Maximum width of each grid item
+        maxCrossAxisExtent: 300, // Maximum width of each grid item
         mainAxisSpacing: 12.0,
         crossAxisSpacing: 12.0,
         childAspectRatio: 4 / 5, // Aspect ratio of each grid item
