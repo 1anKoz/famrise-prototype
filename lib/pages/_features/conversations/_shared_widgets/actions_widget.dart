@@ -1,9 +1,9 @@
-import 'package:famrise_mobile_app/core/objects/action_obj.dart';
+import 'package:famrise_mobile_app/core/objects/conversation_actions.dart';
 import 'package:flutter/material.dart';
 import 'package:famrise_mobile_app/core/constants/fam_rise_color_palette.dart';
 
 class ActionsWidget extends StatelessWidget {
-  final List<ActionObj> actions;
+  final List<ConversationActions> actions;
 
   const ActionsWidget({Key? key, required this.actions}) : super(key: key);
 
