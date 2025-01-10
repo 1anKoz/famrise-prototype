@@ -10,6 +10,7 @@ class CategoryService {
     for (var category in ConversationCasualCategory.values)
       ConversationCategoryTile(
         name: ConversationCasualCategoryValues.values[category]!,
+        category: category,
         coverUrl:
             'assets/images/category_covers/${ConversationCasualCategoryValues.values[category]!}.jpg',
       )
