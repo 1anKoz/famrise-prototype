@@ -6,7 +6,7 @@ class FieldsTranslation {
   final String name;
   final String description;
   final List<String> questions;
-  final String conversationCasualDeckId;
+  final String deckId;
 
   FieldsTranslation(
       {required this.id,
@@ -14,5 +14,5 @@ class FieldsTranslation {
       required this.name,
       required this.description,
       required this.questions,
-      required this.conversationCasualDeckId});
+      required this.deckId});
 }
