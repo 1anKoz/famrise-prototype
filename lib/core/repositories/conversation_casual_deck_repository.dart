@@ -1,9 +1,8 @@
-import 'package:famrise_mobile_app/core/models/conversations/casual/deck.dart';
+import '../enums/conversation_casual_category.dart';
+import '../enums/depth.dart';
+import '../models/conversations/casual/deck.dart';
 
-import '../../enums/conversation_casual_category.dart';
-import '../../enums/depth.dart';
-
-class DeckService {
+class ConversationCasualDeckRepository {
   List<Deck> getDecks() {
     return _mockDecks;
   }

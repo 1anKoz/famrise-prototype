@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/fam_rise_color_palette.dart';
 import '../decks_page.dart';
 
+//TODO:display only those categories that have decks
 class CategoryList extends StatelessWidget {
   final List<ConversationCategoryTile> categories;
 

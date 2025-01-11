@@ -1,7 +1,7 @@
-import 'package:famrise_mobile_app/core/enums/language.dart';
-import '../../models/conversations/casual/fields_translation.dart';
+import '../enums/language.dart';
+import '../models/conversations/casual/fields_translation.dart';
 
-class FieldsTranslationService {
+class ConversationCasualFieldsTranslationRepository {
   List<FieldsTranslation> getFieldsTranslations() {
     return _mockFieldsTranslations;
   }
@@ -15,9 +15,20 @@ class FieldsTranslationService {
         .toList();
   }
 
-  FieldsTranslation getFieldsTranslationById(String id, Language language) {
-    return _mockFieldsTranslations.firstWhere((fieldsTranslation) =>
-        fieldsTranslation.id == id && fieldsTranslation.language == language);
+  //TODO: Properly handle the case when the translation is not found
+  FieldsTranslation? getFieldsTranslation(String id, Language language) {
+    return _mockFieldsTranslations.firstWhere(
+      (fieldsTranslation) =>
+          fieldsTranslation.id == id && fieldsTranslation.language == language,
+      orElse: () => FieldsTranslation(
+        id: '',
+        language: language,
+        name: '',
+        description: '',
+        questions: [],
+        deckId: '',
+      ),
+    );
   }
 
   final List<FieldsTranslation> _mockFieldsTranslations = [
