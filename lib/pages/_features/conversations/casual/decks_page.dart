@@ -1,6 +1,5 @@
 import 'package:famrise_mobile_app/core/enums/conversation_casual_category.dart';
 import 'package:famrise_mobile_app/core/enums/language.dart';
-import 'package:famrise_mobile_app/core/models/conversations/casual/fields_translation.dart';
 import 'package:famrise_mobile_app/core/services/conversations/casual_deck_service.dart';
 import 'package:flutter/material.dart';
 

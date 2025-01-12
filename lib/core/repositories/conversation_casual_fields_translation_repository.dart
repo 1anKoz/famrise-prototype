@@ -19,7 +19,8 @@ class ConversationCasualFieldsTranslationRepository {
   FieldsTranslation? getFieldsTranslation(String id, Language language) {
     return _mockFieldsTranslations.firstWhere(
       (fieldsTranslation) =>
-          fieldsTranslation.id == id && fieldsTranslation.language == language,
+          fieldsTranslation.deckId == id &&
+          fieldsTranslation.language == language,
       orElse: () => FieldsTranslation(
         id: '',
         language: language,

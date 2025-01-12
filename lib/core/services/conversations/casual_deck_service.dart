@@ -23,7 +23,7 @@ class CasualDeckService {
       var fieldsTranslation =
           _fieldsTranslationRepository.getFieldsTranslation(deck.id, language);
 
-      if (fieldsTranslation == null) {
+      if (fieldsTranslation == null || fieldsTranslation.questions.isEmpty) {
         continue;
       }
 
