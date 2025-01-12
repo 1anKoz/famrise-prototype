@@ -8,13 +8,18 @@ import 'package:famrise_mobile_app/core/repositories/conversation_casual_fields_
 import '../../models/conversations/casual/deck.dart';
 
 class CasualDeckService {
-  final ConversationCasualDeckRepository _deckRepository =
-      ConversationCasualDeckRepository();
+  final ConversationCasualDeckRepository _deckRepository;
   final ConversationCasualFieldsTranslationRepository
-      _fieldsTranslationRepository =
-      ConversationCasualFieldsTranslationRepository();
+      _fieldsTranslationRepository;
 
-  List<DeckDto> getDecks(
+  CasualDeckService(
+      {required ConversationCasualDeckRepository deckRepository,
+      required ConversationCasualFieldsTranslationRepository
+          fieldsTranslationRepository})
+      : _deckRepository = deckRepository,
+        _fieldsTranslationRepository = fieldsTranslationRepository;
+
+  List<DeckDto> getDecksByCategory(
       ConversationCasualCategory category, Language language) {
     List<DeckDto> deckDtos = [];
 
