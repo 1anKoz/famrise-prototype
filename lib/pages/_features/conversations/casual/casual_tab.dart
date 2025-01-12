@@ -45,42 +45,39 @@ class _CasualTabState extends State<CasualTab> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: FamRiseColorPalette.orangeSwatch[100],
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            ActionsWidget(actions: actions),
-            Row(
-              children: [
-                Expanded(
-                  child: Divider(
-                    color: FamRiseColorPalette.orangeSwatch[400],
-                    thickness: 2.0,
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          ActionsWidget(actions: actions),
+          Row(
+            children: [
+              Expanded(
+                child: Divider(
+                  color: FamRiseColorPalette.orangeSwatch[400],
+                  thickness: 2.0,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Text(
+                  'Conversation topics',
+                  style: TextStyle(
+                    color: FamRiseColorPalette.tealSwatch[400],
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Text(
-                    'Conversation topics',
-                    style: TextStyle(
-                      color: FamRiseColorPalette.tealSwatch[400],
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+              ),
+              Expanded(
+                child: Divider(
+                  color: FamRiseColorPalette.orangeSwatch[400],
+                  thickness: 2.0,
                 ),
-                Expanded(
-                  child: Divider(
-                    color: FamRiseColorPalette.orangeSwatch[400],
-                    thickness: 2.0,
-                  ),
-                ),
-              ],
-            ),
-            CategoryList(categories: categories)
-          ],
-        ),
+              ),
+            ],
+          ),
+          CategoryList(categories: categories)
+        ],
       ),
     );
   }
