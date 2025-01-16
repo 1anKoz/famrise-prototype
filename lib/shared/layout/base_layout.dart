@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/fam_rise_color_palette.dart';
-import '../../core/objects/menu-item.dart';
+import '../../core/objects/menu_item.dart';
 
 class BaseLayout extends StatefulWidget {
   final Widget body;

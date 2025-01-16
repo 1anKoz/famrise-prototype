@@ -1,6 +1,6 @@
-import 'package:famrise_mobile_app/core/models/conversations/category.dart';
+import 'package:famrise_mobile_app/core/objects/conversation_category_tile.dart';
 import 'package:famrise_mobile_app/core/services/conversations/category_service.dart';
-import 'package:famrise_mobile_app/core/objects/action_obj.dart';
+import 'package:famrise_mobile_app/core/objects/conversation_actions.dart';
 import 'package:famrise_mobile_app/pages/_features/conversations/_shared_widgets/actions_widget.dart';
 import 'package:famrise_mobile_app/pages/_features/conversations/casual/widgets/category_list.dart';
 import 'package:flutter/material.dart';
@@ -13,74 +13,71 @@ class CasualTab extends StatefulWidget {
 }
 
 class _CasualTabState extends State<CasualTab> {
-  List<ActionObj> actions = [
-    ActionObj(
+  List<ConversationActions> actions = [
+    ConversationActions(
       id: '1',
-      name: 'General',
-      coverUrl: 'assets/images/category_covers/2255408.jpg',
+      name: 'Randomise',
+      coverUrl: 'assets/images/category_covers/Activities.jpg',
     ),
-    ActionObj(
+    ConversationActions(
       id: '2',
-      name: 'Family',
-      coverUrl: 'assets/images/category_covers/3835140.jpg',
+      name: 'Notes',
+      coverUrl: 'assets/images/category_covers/Dreams.jpg',
     ),
-    ActionObj(
+    ConversationActions(
       id: '3',
-      name: 'Friends',
-      coverUrl: 'assets/images/category_covers/7171357.jpg',
+      name: 'Statistics',
+      coverUrl: 'assets/images/category_covers/Future.jpg',
     ),
-    ActionObj(
+    ConversationActions(
       id: '4',
-      name: 'Work',
-      coverUrl: 'assets/images/category_covers/7204482.jpg',
+      name: 'I don\'t know',
+      coverUrl: 'assets/images/category_covers/World View.jpg',
     ),
-    ActionObj(
+    ConversationActions(
       id: '5',
-      name: 'School',
-      coverUrl: 'assets/images/category_covers/7291763.jpg',
+      name: 'slfskgf',
+      coverUrl: 'assets/images/category_covers/Get To Know.jpg',
     ),
   ];
 
-  List<Category> categories = CategoryService().getCategories();
+  List<ConversationCategoryTile> categories = CategoryService().getCategories();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: FamRiseColorPalette.orangeSwatch[100],
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            ActionsWidget(actions: actions),
-            Row(
-              children: [
-                Expanded(
-                  child: Divider(
-                    color: FamRiseColorPalette.orangeSwatch[400],
-                    thickness: 2.0,
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          ActionsWidget(actions: actions),
+          Row(
+            children: [
+              Expanded(
+                child: Divider(
+                  color: FamRiseColorPalette.orangeSwatch[400],
+                  thickness: 2.0,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Text(
+                  'Conversation topics',
+                  style: TextStyle(
+                    color: FamRiseColorPalette.tealSwatch[400],
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Text(
-                    'Conversation topics',
-                    style: TextStyle(
-                      color: FamRiseColorPalette.tealSwatch[400],
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+              ),
+              Expanded(
+                child: Divider(
+                  color: FamRiseColorPalette.orangeSwatch[400],
+                  thickness: 2.0,
                 ),
-                Expanded(
-                  child: Divider(
-                    color: FamRiseColorPalette.orangeSwatch[400],
-                    thickness: 2.0,
-                  ),
-                ),
-              ],
-            ),
-            CategoryList(categories: categories)
-          ],
-        ),
+              ),
+            ],
+          ),
+          CategoryList(categories: categories)
+        ],
       ),
     );
   }

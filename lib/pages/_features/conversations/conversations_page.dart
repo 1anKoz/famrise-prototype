@@ -135,7 +135,9 @@ class _ConversationsPageState extends State<ConversationsPage>
               controller: _tabController,
               physics: NeverScrollableScrollPhysics(),
               children: [
-                SingleChildScrollView(child: CasualTab()),
+                Container(
+                    color: FamRiseColorPalette.orangeSwatch[100],
+                    child: SingleChildScrollView(child: CasualTab())),
                 Center(child: Text("Content for Tab 2")),
                 Center(child: Text("Content for Tab 3")),
               ],

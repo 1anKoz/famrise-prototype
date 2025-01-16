@@ -1,39 +1,18 @@
-import 'package:famrise_mobile_app/core/models/conversations/category.dart';
+import 'package:famrise_mobile_app/core/enums/conversation_casual_category.dart';
+import 'package:famrise_mobile_app/core/objects/conversation_category_tile.dart';
 
 class CategoryService {
-  List<Category> getCategories() {
-    return _mockCategories;
+  List<ConversationCategoryTile> getCategories() {
+    return casualCategories;
   }
 
-  Category getCategoryById(String id) {
-    return _mockCategories.firstWhere((category) => category.id == id);
-  }
-
-  final List<Category> _mockCategories = [
-    Category(
-      id: '1',
-      name: 'General',
-      coverUrl: 'assets/images/category_covers/2255408.jpg',
-    ),
-    Category(
-      id: '2',
-      name: 'Family',
-      coverUrl: 'assets/images/category_covers/3835140.jpg',
-    ),
-    Category(
-      id: '3',
-      name: 'Friends',
-      coverUrl: 'assets/images/category_covers/7171357.jpg',
-    ),
-    Category(
-      id: '4',
-      name: 'Work',
-      coverUrl: 'assets/images/category_covers/7204482.jpg',
-    ),
-    Category(
-      id: '5',
-      name: 'School',
-      coverUrl: 'assets/images/category_covers/7291763.jpg',
-    ),
+  final List<ConversationCategoryTile> casualCategories = [
+    for (var category in ConversationCasualCategory.values)
+      ConversationCategoryTile(
+        name: ConversationCasualCategoryValues.values[category]!,
+        category: category,
+        coverUrl:
+            'assets/images/category_covers/${ConversationCasualCategoryValues.values[category]!}.jpg',
+      )
   ];
 }
