@@ -15,7 +15,7 @@ class DecksPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final casualDeckService = Provider.of<CasualDeckService>(context);
     final List<DeckDto> decks =
-        casualDeckService.getDecksByCategory(category, Language.pl);
+        casualDeckService.getDecksByCategory(category, Language.Pl);
 
     return Scaffold(
       appBar: AppBar(

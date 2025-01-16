@@ -1,9 +1,9 @@
 enum Language {
-  pl,
-  en,
-  de,
-  ru,
-  es,
-  fr,
-  it,
+  Pl,
+  En,
+  Ge,
+  Ru,
+  Sp,
+  Fr,
+  It,
 }

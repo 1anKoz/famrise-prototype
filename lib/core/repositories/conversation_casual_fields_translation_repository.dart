@@ -36,7 +36,7 @@ class ConversationCasualFieldsTranslationRepository {
     // Translations for Deck 1
     FieldsTranslation(
       id: '1',
-      language: Language.en,
+      language: Language.En,
       name: 'Activities 1 - Get To Know',
       description: 'Questions to get to know each other better.',
       questions: [
@@ -47,7 +47,7 @@ class ConversationCasualFieldsTranslationRepository {
     ),
     FieldsTranslation(
       id: '2',
-      language: Language.pl,
+      language: Language.Pl,
       name: 'Aktywności 1 - Poznajmy się',
       description: 'Pytania, aby lepiej się poznać.',
       questions: [
@@ -59,7 +59,7 @@ class ConversationCasualFieldsTranslationRepository {
     // Translations for Deck 2
     FieldsTranslation(
       id: '3',
-      language: Language.en,
+      language: Language.En,
       name: 'Activities 2 - Develop Trust',
       description: 'Questions to develop trust.',
       questions: [
@@ -70,7 +70,7 @@ class ConversationCasualFieldsTranslationRepository {
     ),
     FieldsTranslation(
       id: '4',
-      language: Language.pl,
+      language: Language.Pl,
       name: 'Aktywności 2 - Rozwijaj Zaufanie',
       description: 'Pytania, aby rozwijać zaufanie.',
       questions: [
@@ -82,7 +82,7 @@ class ConversationCasualFieldsTranslationRepository {
     // Translations for Deck 4
     FieldsTranslation(
       id: '5',
-      language: Language.en,
+      language: Language.En,
       name: 'Friends 1 - Get To Know',
       description: 'Questions to get to know your friends better.',
       questions: [
@@ -93,7 +93,7 @@ class ConversationCasualFieldsTranslationRepository {
     ),
     FieldsTranslation(
       id: '6',
-      language: Language.pl,
+      language: Language.Pl,
       name: 'Przyjaciele 1 - Poznajmy się',
       description: 'Pytania, aby lepiej poznać swoich przyjaciół.',
       questions: [
@@ -105,7 +105,7 @@ class ConversationCasualFieldsTranslationRepository {
     // Translations for Deck 7
     FieldsTranslation(
       id: '7',
-      language: Language.en,
+      language: Language.En,
       name: 'Family Relationships 1 - Deepen',
       description: 'Questions to deepen family relationships.',
       questions: [
@@ -116,7 +116,7 @@ class ConversationCasualFieldsTranslationRepository {
     ),
     FieldsTranslation(
       id: '8',
-      language: Language.pl,
+      language: Language.Pl,
       name: 'Relacje Rodzinne 1 - Pogłębianie',
       description: 'Pytania, aby pogłębić relacje rodzinne.',
       questions: [
