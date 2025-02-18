@@ -11,3 +11,7 @@ https://jitp.info/
 https://www.apa.org/topics/parenting
 
 https://www.healthychildren.org/English/Pages/default.aspx
+
+https://www.helpguide.org/mental-health/wellbeing/improving-family-relationships-with-emotional-intelligence
+
+https://raisingchildren.net.au/grown-ups/family-life/routines-rituals-relationships/good-family-relationships
